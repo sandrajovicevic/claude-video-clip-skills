@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,610
+Sledeće, putni troškovi.
+
+2
+00:00:02,620 --> 00:00:04,290
+Od 1. novembra
+
+3
+00:00:04,300 --> 00:00:05,890
+fotografišete račun,
+
+4
+00:00:05,900 --> 00:00:08,190
+a obrazac se popunjava sam.
+
+5
+00:00:08,200 --> 00:00:11,420
+Putni troškovi ispod 200 evra
+
+6
+00:00:11,430 --> 00:00:14,190
+više ne zahtevaju odobrenje menadžera.
+
+7
+00:00:14,200 --> 00:00:17,420
+Još nešto o putnim troškovima.
+
+8
+00:00:17,430 --> 00:00:19,020
+Stara tabela se zatvara
+
+9
+00:00:19,030 --> 00:00:20,700
+30. novembra,
+
+10
+00:00:20,710 --> 00:00:23,310
+zato pošaljite sve otvoreno pre toga.

@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,610
+Als Nächstes: Reisekosten.
+
+2
+00:00:02,620 --> 00:00:04,290
+Ab dem 1. November
+
+3
+00:00:04,300 --> 00:00:05,890
+fotografieren Sie den Beleg,
+
+4
+00:00:05,900 --> 00:00:08,190
+und das Formular füllt sich selbst aus.
+
+5
+00:00:08,200 --> 00:00:11,420
+Reisekosten unter 200 Euro
+
+6
+00:00:11,430 --> 00:00:14,190
+brauchen keine Freigabe mehr durch die Führungskraft.
+
+7
+00:00:14,200 --> 00:00:17,420
+Noch etwas zu den Reisekosten.
+
+8
+00:00:17,430 --> 00:00:19,020
+Die alte Tabelle wird
+
+9
+00:00:19,030 --> 00:00:20,700
+am 30. November geschlossen,
+
+10
+00:00:20,710 --> 00:00:23,310
+reichen Sie Offenes bitte vorher ein.

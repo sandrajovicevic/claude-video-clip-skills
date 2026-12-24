@@ -1,0 +1,87 @@
+{
+ "sublabel": "October all-hands (demo)",
+ "segments": [
+  {
+   "src": "before/all-hands.mp4",
+   "start": 13.9,
+   "end": 22.1,
+   "label": "At 0:14",
+   "face": {
+    "x": [
+     1000,
+     1600
+    ]
+   },
+   "cues": [
+    [
+     14.1,
+     "Next, travel expenses."
+    ],
+    [
+     16.58,
+     "From the first of November,"
+    ],
+    [
+     18.26,
+     "you photograph the receipt,"
+    ],
+    [
+     19.86,
+     "and the form fills itself in."
+    ]
+   ]
+  },
+  {
+   "src": "before/all-hands.mp4",
+   "start": 32.35,
+   "end": 38.35,
+   "label": "At 0:32",
+   "face": {
+    "x": [
+     1000,
+     1600
+    ]
+   },
+   "cues": [
+    [
+     32.6,
+     "Travel expenses under 200 euros"
+    ],
+    [
+     35.64,
+     "no longer need a manager's approval."
+    ]
+   ]
+  },
+  {
+   "src": "before/all-hands.mp4",
+   "start": 45.3,
+   "end": 54.4,
+   "label": "At 0:45",
+   "face": {
+    "x": [
+     1000,
+     1600
+    ]
+   },
+   "cues": [
+    [
+     45.55,
+     "One last thing on travel expenses."
+    ],
+    [
+     48.59,
+     "The old spreadsheet closes"
+    ],
+    [
+     50.19,
+     "on the 30th of November,"
+    ],
+    [
+     51.87,
+     "so send anything open before then."
+    ]
+   ]
+  }
+ ]
+}

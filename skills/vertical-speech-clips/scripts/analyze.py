@@ -6,9 +6,10 @@ import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from reel import faces
 if len(sys.argv)!=5:sys.exit(__doc__)
+sys.stdout.reconfigure(encoding='utf-8')
 out,v,a,b=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4])
 p=os.path.join(out,os.path.splitext(os.path.basename(v))[0])
-print('WORDS',' '.join(f'{w}@{s:.2f}' for w,s,e in json.load(open(p+'.json')) if a<=s<=b))
+print('WORDS',' '.join(f'{w}@{s:.2f}' for w,s,e in json.load(open(p+'.json',encoding='utf-8')) if a<=s<=b))
 w=wave.open(p+'.wav');w.setpos(int(a*16000));x=np.frombuffer(w.readframes(int((b-a)*16000)),np.int16).astype(float)
 r=np.array([np.sqrt(np.mean(x[i:i+480]**2)) for i in range(0,len(x)-480,480)]);q=r<np.median(r)*.22;i=0;S=[]
 while i<len(q):

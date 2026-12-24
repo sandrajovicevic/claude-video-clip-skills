@@ -6,7 +6,7 @@ Two Claude Skills that turn a long recording into short, captioned vertical clip
 
 ![One frame of the recording, and the finished clip in four languages](examples/all-hands/before-after.png)
 
-**Contents:** [Why I built this](#why-i-built-this) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [What went wrong](#what-went-wrong-and-what-changed) · [Who decided what](#who-decided-what) · [Limits](#limits) · [Install](#install)
+**Contents:** [Why I built this](#why-i-built-this) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [What went wrong](#what-went-wrong-and-what-changed) · [Who decided what](#who-decided-what) · [Limits](#limits) · [Install](#install) · [License](#license)
 
 ## Why I built this
 
@@ -56,6 +56,7 @@ I checked the Serbian captions myself. The German and French translations are Cl
 | Transcribe with word times | Script (open speech model, runs locally) |
 | Find the statements, choose where to cut, write captions | Claude |
 | Follow the right speaker's face and crop to vertical | Script |
+| Compare every caption with the spoken words, and find cuts inside a sentence | Script |
 | Look at every caption on a contact sheet before rendering | Claude |
 | Translate the captions, keeping their timing | Claude |
 | Render, burn in captions, check audio sync | Script |
@@ -68,6 +69,7 @@ I checked the Serbian captions myself. The German and French translations are Cl
 | YouTube blocked the download from Claude's workspace | I installed the tools on my own computer through PowerShell, downloaded the excerpts and uploaded them | The Skill doesn't work around a block. It gives you the command to run |
 | Sound ran ahead of the picture, by 0.26 seconds at the end of the first version | A sync check caught it after delivery. Claude rebuilt the soundtrack at exact lengths and sent a second version | `reel.py check` must say `SYNC OK` before anything is delivered |
 | The times I supplied were the start of each speech, not the moment of the statement | The label was changed to say "Speech from 18:47" | The label must be true |
+| `SYNC OK` compared only sound and picture. A test clip with a sentence cut in half and the wrong month in a caption still passed | Claude added a check of the words and the cuts | `verify.py`, with the same two mistakes among the [tests](tests/test_clips.py) |
 | The newest OpenCV version has no face model of the kind used here | Pinned an older version | The install command below |
 | The speech model has no Serbian and writes it with Croatian spelling | Captions follow the audio, with spelling and names from the transcript | A rule in the Skill |
 | Two-line subtitles were drawn as overlapping boxes | I asked for them not to overlap, and each line became its own box | Step 3 of the subtitle Skill |
@@ -97,7 +99,9 @@ I checked the Serbian captions myself. The German and French translations are Cl
 
 ## Limits
 
-- Transcription covers 25 European languages. Serbian is not one of them: it comes out in Croatian spelling, so Serbian captions need an official transcript or a careful check.
+- Transcription covers 25 European languages. Serbian is not one of them: it comes out in Croatian spelling, so Serbian captions need an official transcript or a careful check. For such languages `verify.py` only lists places to look at.
+- `verify.py` compares captions with a speech model, which makes mistakes of its own. It doesn't replace a person listening, and it doesn't check translations.
+- The bundled font covers Latin and Cyrillic. Other scripts, such as Greek, need another font (`REEL_FONT`).
 - Every translation needs a review by someone who speaks the language.
 - The speaker has to face the camera for tracking to work. Otherwise you set the crop by hand.
 
@@ -125,6 +129,7 @@ S=skills/vertical-speech-clips/scripts
 E=examples/all-hands
 python3 $S/transcribe.py work $E/before/all-hands.mp4        # words with times
 python3 $S/analyze.py work $E/before/all-hands.mp4 13 23     # pauses, camera cuts, faces
+python3 $S/verify.py $E/project.json work                    # captions match the speech, sentences whole
 python3 $S/reel.py stills $E/project.json out                # contact sheet to check first
 python3 $S/reel.py render $E/project.json out                # clean video and captions.srt
 python3 $S/reel.py burn out/clean.mp4 $E/after/travel-expenses-German.srt out/German.mp4
@@ -132,6 +137,12 @@ python3 $S/reel.py check $E/project.json out/German.mp4      # must say SYNC OK
 ```
 
 [`project.json`](examples/all-hands/project.json) is the whole edit in one readable file: where each clip starts and ends, its label, which face to follow, and every caption with its time.
+
+To run the tests: `python3 -m unittest discover -s tests -v`. GitHub runs them on Linux, Windows and Mac after every change.
+
+## License
+
+[MIT](LICENSE) for the Skills, the code and the text. Two parts keep their own terms: the Montserrat font ([SIL Open Font License](skills/vertical-speech-clips/fonts/OFL.txt)) and the voices in the example videos (see Credits).
 
 ## Credits
 

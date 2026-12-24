@@ -12,12 +12,17 @@ W,H,FPS,SR=1080,1920,25,48000
 def probe(v):
     s=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','json',v]))['streams'][0]
     return s['width'],s['height']
+FONT=os.environ.get('REEL_FONT') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'fonts','Montserrat.ttf')
 def font(size,weight):
-    for p in ('/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf',):
-        if os.path.exists(p):
-            f=ImageFont.truetype(p,size);f.set_variation_by_axes([weight]);return f
-    p=subprocess.check_output(['fc-match','-f','%{file}','DejaVu Sans:bold'],text=True)
-    return ImageFont.truetype(p,int(size*.88))
+    f=ImageFont.truetype(FONT,size)
+    try:f.set_variation_by_axes([weight])
+    except OSError:pass   # REEL_FONT may be a font with one weight
+    return f
+def glyphs(texts):
+    """Stop if the font would draw empty boxes, for example for Greek."""
+    f=font(64,800);k=lambda c:(f.getmask(c).size,bytes(f.getmask(c)));box=k('\U0010ffff')
+    bad=sorted(c for c in set(''.join(texts)) if not c.isspace() and k(c)==box)
+    if bad:sys.exit(f"{os.path.basename(FONT)} has no letters for: {' '.join(bad)}. Set REEL_FONT to a font file that has them, such as DejaVuSans-Bold.ttf")
 def wrap(t,f,mx=930):
     w=t.split();L=lambda l:max(map(f.getlength,l))
     if f.getlength(t)<=mx or len(w)<2:return [t]
@@ -80,6 +85,7 @@ def load(p):
         s['src']=os.path.join(base,s['src']);s['n']=round((s['end']-s['start'])*FPS)
         t=[c[0] for c in s['cues']]
         if t!=sorted(t) or t and (t[0]<s['start']-.2 or t[-1]>=s['end']):sys.exit(f'segment {i}: cue times must be ordered and inside the segment')
+    glyphs([P.get('sublabel','')]+[s.get('label','') for s in P['segments']]+[c[1] for s in P['segments'] for c in s['cues']])
     return P
 def frames(s,want=None):
     """Yield (i, cropped 1080x1920 RGB frame with fades)."""
@@ -143,6 +149,7 @@ def burn(v,srt,out):
         n=len(' '.join(L))/max(.1,sec(z)-sec(a))
         if n>22:print(f'  FAST ({n:.0f} chars/s):',' '.join(L))
         C.append((sec(a),sec(z),L))
+    glyphs(l for c in C for l in c[2])
     if probe(v)!=(W,H):sys.exit('burn expects a 1080x1920 video')
     p=subprocess.Popen(['ffmpeg','-v','error','-i',v,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE);e=encoder(out,v,19);n=j=0;cur=None
     while len(d:=p.stdout.read(W*H*3))==W*H*3:
@@ -164,8 +171,9 @@ def check(P,v):
         off=np.argmax(c)/16000-lead;ok&=abs(off)<.045;print(f'segment {k} at {T:.2f}: sound offset {off:+.3f} s');T+=d
     dur=subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,duration','-of','csv=p=0',v],text=True).split()
     print('expected',round(T,2),'streams',dur,'SYNC OK' if ok else 'SYNC PROBLEM')
+    if not ok:sys.exit(1)
 if __name__=='__main__':
-    a=sys.argv[1:]
+    sys.stdout.reconfigure(encoding='utf-8');a=sys.argv[1:]
     if len(a)==3 and a[0] in('stills','render'):os.makedirs(a[2],exist_ok=True);{'stills':stills,'render':render}[a[0]](load(a[1]),a[2])
     elif len(a)==4 and a[0]=='burn':burn(*a[1:])
     elif len(a)==3 and a[0]=='check':check(load(a[1]),a[2])

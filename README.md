@@ -1,5 +1,7 @@
 # Video clip Skills for Claude
 
+[![tests](https://github.com/sandrajovicevic/claude-video-clip-skills/actions/workflows/test.yml/badge.svg)](https://github.com/sandrajovicevic/claude-video-clip-skills/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Two Claude Skills that turn a long recording into short, captioned vertical clips, one per language. You ask in plain words, for example:
 
 > Make a vertical video of every time Mara talks about travel expenses. Captions in English, German, French and Serbian.
@@ -87,6 +89,7 @@ I checked the Serbian captions myself. The German and French translations are Cl
 - A time label that can't mislead.
 - A short, visible fade at each cut, so nobody mistakes the clip for one continuous speech.
 - Reporting uncertain words instead of hiding them.
+- A script that checks the words and the cuts, because a written instruction alone didn't catch mistakes.
 
 **Claude's work**
 - All the code, the translations, and the technical checks.
@@ -103,11 +106,20 @@ I checked the Serbian captions myself. The German and French translations are Cl
 - `verify.py` compares captions with a speech model, which makes mistakes of its own. It doesn't replace a person listening, and it doesn't check translations.
 - The bundled font covers Latin and Cyrillic. Other scripts, such as Greek, need another font (`REEL_FONT`).
 - Every translation needs a review by someone who speaks the language.
-- The speaker has to face the camera for tracking to work. Otherwise you set the crop by hand.
+- The speaker has to face the camera for tracking to work. Otherwise you set the crop by hand. In the parliament clip the face was found in 35 to 48% of samples while the speaker stood and turned, and in 88 to 100% while he sat. The crop moves smoothly across the gaps, so check the contact sheet.
+- Clips are always 25 frames per second. A 30 or 50 fps recording loses some frames.
 
 ## Install
 
-Copy both folders from `skills/` into `~/.claude/skills/`. Then:
+Download the repository and copy both folders from `skills/` into `~/.claude/skills/`:
+
+```
+git clone https://github.com/sandrajovicevic/claude-video-clip-skills
+mkdir -p ~/.claude/skills
+cp -r claude-video-clip-skills/skills/* ~/.claude/skills/
+```
+
+Then install what the scripts need:
 
 ```
 pip install sherpa-onnx "opencv-python-headless<5" pillow numpy
@@ -122,7 +134,7 @@ You also need `ffmpeg`. The speech model (about 490 MB) downloads on first use.
 
 ### Run the scripts yourself
 
-Claude normally runs these. To rebuild the example, run them from the repository's main folder:
+Claude normally runs these. To rebuild the example, run them from the repository's main folder. They are written for a Linux or Mac terminal. In Windows PowerShell, write `$S = "skills/vertical-speech-clips/scripts"` and `$E = "examples/all-hands"` on the first two lines, and `python` instead of `python3`.
 
 ```
 S=skills/vertical-speech-clips/scripts
@@ -138,7 +150,7 @@ python3 $S/reel.py check $E/project.json out/German.mp4      # must say SYNC OK
 
 [`project.json`](examples/all-hands/project.json) is the whole edit in one readable file: where each clip starts and ends, its label, which face to follow, and every caption with its time.
 
-To run the tests: `python3 -m unittest discover -s tests -v`. GitHub runs them on Linux, Windows and Mac after every change.
+To run the tests: `python3 -m unittest discover -s tests -v`. GitHub is set to run them on Linux, Windows and Mac after every change. Linux and Windows pass. The Mac run has not been confirmed yet.
 
 ## License
 

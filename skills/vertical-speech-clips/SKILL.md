@@ -34,18 +34,23 @@ Run scripts from this skill's `scripts/` folder. Setup: `pip install --break-sys
 - The label must be true: "Speech from 18:47" when the time is the start of the speech. Never present a speech's start as the moment of the statement.
 - `face` (optional, source pixels) picks the speaker among other people: ranges for the face centre `x` and `y`, `min_w`, `max_jump`, and `"fast": true` for a speaker who moves a lot. Read the values off `analyze.py`. `"x": 960` on the segment itself fixes the crop instead.
 
+- `"approximate": true` at the top level is for languages the speech model does not know, such as Serbian.
+
 ## 4. Build
-1. `reel.py stills project.json out`, then look at every contact sheet: the speaker is in frame, no one else is tracked, captions fit. Fix `face` and repeat.
-2. `reel.py render project.json out` (about 2 s per second of video on 2 cores).
-3. `reel.py burn out/clean.mp4 out/captions.srt "out/Name.mp4"`. Shorten cues it reports as TOO LONG. FAST is a warning.
-4. `reel.py check project.json "out/Name.mp4"` must say SYNC OK. Deliver only after it does.
-5. Transcribe the finished file once and confirm that every mention is there and the last sentence is whole.
+1. `verify.py project.json work` compares every caption with the spoken words and finds cuts inside a sentence. Fix each PROBLEM and look into each REVIEW. The speech model also makes mistakes: if the caption is right, confirm it (re-transcribe the short span, check the transcript), add `"reviewed": "what was checked"` to the segment, and tell the user. Never use `reviewed` just to make the message go away. With `approximate` everything is a REVIEW, so read the whole list. A clean result means the captions match the speech model, not that a person has checked them.
+2. `reel.py stills project.json out`, then look at every contact sheet: the speaker is in frame, no one else is tracked, captions fit. Fix `face` and repeat.
+3. `reel.py render project.json out` (about 2 s per second of video on 2 cores).
+4. `reel.py burn out/clean.mp4 out/captions.srt "out/Name.mp4"`. Shorten cues it reports as TOO LONG. FAST is a warning.
+5. `reel.py check project.json "out/Name.mp4"` must say SYNC OK. It checks sound against picture only, not the words. Deliver only after both this and step 1 pass.
+6. Transcribe the finished file once and confirm that every mention is there and the last sentence is whole.
 
 Run render and burn in the background and poll if they may exceed the shell's time limit.
 
 ## 5. Other languages (with burn-in-multilingual-subtitles)
 - Take from that skill the questions to ask, the translation rules and the delivery notes. Translate `captions.srt` and keep its cue numbers and times.
 - Burn with `reel.py burn out/clean.mp4 LANG.srt OUT.mp4`, not with that skill's ASS step, whose sizes are set for 1920x1080.
+- The bundled font covers Latin and Cyrillic. For other scripts, such as Greek, set the environment variable `REEL_FONT` to a font file that has the letters; the script stops if letters are missing.
+- `verify.py` checks the original captions only. Translations need a reader of that language.
 - The original run does not need repeating: every language uses the same `clean.mp4`. The corner label is part of `clean.mp4`; if it must be translated too, change `label` and `sublabel` and render again.
 - To subtitle a whole horizontal video, use that skill alone.
 

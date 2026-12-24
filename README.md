@@ -27,6 +27,7 @@ The same process works for company recordings, where most people need two minute
 | Source | One internal talk, about 6 minutes | Five excerpts from a parliament session, about 14 minutes |
 | Result | 22 videos, one per language, each with an SRT file | One 2:21 video with eight statements in time order |
 | Checked against | The English audio | The official transcript: 16 mentions of two phrases, all found |
+| Translations I checked myself | Serbian, Croatian, English and Spanish, out of 22 | Not applicable |
 | Time | About 20 minutes to encode all 22 | Not measured |
 
 Neither video is in this repository.
@@ -46,7 +47,7 @@ The example company, people and policy are invented. The people are drawn and th
 - After: [English](examples/all-hands/after/travel-expenses-English.mp4), [German](examples/all-hands/after/travel-expenses-German.mp4), [French](examples/all-hands/after/travel-expenses-French.mp4), [Serbian](examples/all-hands/after/travel-expenses-Serbian.mp4), with an SRT file for each
 - The cut list between them: [project.json](examples/all-hands/project.json)
 
-Translations for Serbian, Croatian, English and Spanish have been verified by me. 
+The German and French translations are Claude's and have not been reviewed by a native speaker.
 
 ## How it works
 

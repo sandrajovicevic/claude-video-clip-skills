@@ -27,7 +27,7 @@ The same process works for company recordings, where most people need two minute
 | Source | One internal talk, about 6 minutes | Five excerpts from a parliament session, about 14 minutes |
 | Result | 22 videos, one per language, each with an SRT file | One 2:21 video with eight statements in time order |
 | Checked against | The English audio | The official transcript: 16 mentions of two phrases, all found |
-| Translations I checked myself | Serbian, Croatian, English and Spanish, out of 22 | Not applicable |
+| Translations I checked myself | Serbian, Croatian, English and Spanish, out of 22 | Serbian |
 | Time | About 20 minutes to encode all 22 | Not measured |
 
 Neither video is in this repository.

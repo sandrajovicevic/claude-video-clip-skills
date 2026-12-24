@@ -6,9 +6,30 @@ Two Claude Skills that turn a long recording into short, captioned vertical clip
 
 ![One frame of the recording, and the finished clip in four languages](examples/all-hands/before-after.png)
 
-## The problem
+**Contents:** [Why I built this](#why-i-built-this) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [What went wrong](#what-went-wrong-and-what-changed) · [Who decided what](#who-decided-what) · [Limits](#limits) · [Install](#install)
 
-A company announces a change in an hour-long all-hands. Most people need only the parts about them, on a phone, in their own language. Doing that by hand means finding every mention, cutting, reframing for vertical video, captioning, and repeating the captions for each language.
+## Why I built this
+
+It started with two separate problems.
+
+**At work,** a regional manager's video had to reach employees in many European countries, each in their own language. The first plan was dubbing. I asked whether subtitles alone would do the job, which removed the cost, the voice cloning and the consent questions that come with it. Claude and I built the subtitle process and saved it as the first Skill, `burn-in-multilingual-subtitles`.
+
+**A few days later,** I was watching a session of the Serbian parliament, which I had also [analysed as text](https://github.com/sandrajovicevic/skupstina-srbije-sentiment-analysis). The same lines kept coming back, and I wanted one clip with every repetition. I gave Claude the official transcript and the recordings, asked it to find exactly where the sentences were said, and had it cut, reframe and caption them. That became the second Skill, `vertical-speech-clips`, which uses the first one for translations.
+
+The two stay separate because each is useful alone: one subtitles a whole video, the other finds and cuts moments.
+
+The same process works for company recordings, where most people need two minutes out of an hour. That is what the example below shows.
+
+## What I have made with them
+
+| | Subtitles | Vertical clip |
+|---|---|---|
+| Source | One internal talk, about 6 minutes | Five excerpts from a parliament session, about 14 minutes |
+| Result | 22 videos, one per language, each with an SRT file | One 2:21 video with eight statements in time order |
+| Checked against | The English audio | The official transcript: 16 mentions of two phrases, all found |
+| Time | About 20 minutes to encode all 22 | Not measured |
+
+Neither video is in this repository.
 
 ## Before and after
 
@@ -39,12 +60,38 @@ The translations are Claude's and have not been reviewed by native speakers.
 | Render, burn in captions, check audio sync | Script |
 | Approve the cuts and the translations | A person |
 
+## What went wrong, and what changed
+
+| Problem | What we did | Where it is now |
+|---|---|---|
+| YouTube blocked the download from Claude's workspace | I installed the tools on my own computer through PowerShell, downloaded the excerpts and uploaded them | The Skill doesn't work around a block. It gives you the command to run |
+| Sound ran ahead of the picture, by 0.26 seconds at the end of the first version | A sync check caught it after delivery. Claude rebuilt the soundtrack at exact lengths and sent a second version | `reel.py check` must say `SYNC OK` before anything is delivered |
+| The times I supplied were the start of each speech, not the moment of the statement | The label was changed to say "Speech from 18:47" | The label must be true |
+| The newest OpenCV version has no face model of the kind used here | Pinned an older version | The install command below |
+| The speech model has no Serbian and writes it with Croatian spelling | Captions follow the audio, with spelling and names from the transcript | A rule in the Skill |
+| Two-line subtitles were drawn as overlapping boxes | I asked for them not to overlap, and each line became its own box | Step 3 of the subtitle Skill |
+
+## Who decided what
+
+**My decisions**
+- Subtitles instead of dubbing.
+- Whole sentences with enough context around the exact words, never a bare phrase.
+- The frame follows the face of whoever is speaking.
+- Smooth transitions between clips, in time order.
+- Captions say what was actually said.
+
+**Claude's suggestions, which I kept**
+- A time label that can't mislead.
+- A short, visible fade at each cut, so nobody mistakes the clip for one continuous speech.
+- Reporting uncertain words instead of hiding them.
+
+**Claude's work**
+- All the code, the translations, and the technical checks.
+
 ## Rules built into the Skill
 
 - Real footage and real words only. It never reorders words to change the meaning, and never generates a voice or a face.
-- Cuts stay visible, and the time label must be true.
-- Uncertain words are reported, not hidden.
-- If a site blocks a download, it doesn't work around the block. It gives you a command to run yourself.
+- It says where a viewer could misread the clip without context, and suggests linking the full recording.
 - It is not for clips that target a private person.
 
 ## Limits
@@ -67,6 +114,23 @@ You also need `ffmpeg`. The speech model (about 490 MB) downloads on first use.
 |---|---|
 | [vertical-speech-clips](skills/vertical-speech-clips/SKILL.md) | Finds, cuts, reframes and captions the statements |
 | [burn-in-multilingual-subtitles](skills/burn-in-multilingual-subtitles/SKILL.md) | Translation rules, and subtitles for whole horizontal videos |
+
+### Run the scripts yourself
+
+Claude normally runs these. To rebuild the example, run them from the repository's main folder:
+
+```
+S=skills/vertical-speech-clips/scripts
+E=examples/all-hands
+python3 $S/transcribe.py work $E/before/all-hands.mp4        # words with times
+python3 $S/analyze.py work $E/before/all-hands.mp4 13 23     # pauses, camera cuts, faces
+python3 $S/reel.py stills $E/project.json out                # contact sheet to check first
+python3 $S/reel.py render $E/project.json out                # clean video and captions.srt
+python3 $S/reel.py burn out/clean.mp4 $E/after/travel-expenses-German.srt out/German.mp4
+python3 $S/reel.py check $E/project.json out/German.mp4      # must say SYNC OK
+```
+
+[`project.json`](examples/all-hands/project.json) is the whole edit in one readable file: where each clip starts and ends, its label, which face to follow, and every caption with its time.
 
 ## Credits
 

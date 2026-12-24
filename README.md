@@ -150,7 +150,7 @@ python3 $S/reel.py check $E/project.json out/German.mp4      # must say SYNC OK
 
 [`project.json`](examples/all-hands/project.json) is the whole edit in one readable file: where each clip starts and ends, its label, which face to follow, and every caption with its time.
 
-To run the tests: `python3 -m unittest discover -s tests -v`. GitHub is set to run them on Linux, Windows and Mac after every change. Linux and Windows pass. The Mac run has not been confirmed yet.
+To run the tests: `python3 -m unittest discover -s tests -v`. GitHub runs them on Linux, Windows and Mac after every code change.
 
 ## License
 

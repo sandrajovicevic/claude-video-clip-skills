@@ -82,7 +82,7 @@ I checked the Serbian captions myself. The German and French translations are Cl
 - Subtitles instead of dubbing.
 - Whole sentences with enough context around the exact words, never a bare phrase.
 - The frame follows the face of whoever is speaking.
-- Smooth transitions between clips, in time order.
+- No abrupt jumps between clips, in time order.
 - Captions say what was actually said.
 
 **Claude's suggestions, which I kept**

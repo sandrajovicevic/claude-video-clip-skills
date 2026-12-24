@@ -47,7 +47,7 @@ The example company, people and policy are invented. The people are drawn and th
 - After: [English](examples/all-hands/after/travel-expenses-English.mp4), [German](examples/all-hands/after/travel-expenses-German.mp4), [French](examples/all-hands/after/travel-expenses-French.mp4), [Serbian](examples/all-hands/after/travel-expenses-Serbian.mp4), with an SRT file for each
 - The cut list between them: [project.json](examples/all-hands/project.json)
 
-The German and French translations are Claude's and have not been reviewed by a native speaker.
+I checked the Serbian captions myself. The German and French translations are Claude's and have not been reviewed by a native speaker.
 
 ## How it works
 

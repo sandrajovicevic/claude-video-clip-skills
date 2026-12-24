@@ -28,7 +28,7 @@ The same process works for company recordings, where most people need two minute
 | Result | 22 videos, one per language, each with an SRT file | One 2:21 video with eight statements in time order |
 | Checked against | The English audio | The official transcript: 16 mentions of two phrases, all found |
 | Translations I checked myself | Serbian, Croatian, English and Spanish, out of 22 | Serbian |
-| Time | About 20 minutes to encode all 22 | Not measured |
+| Time | About 20 minutes to encode all 22 | About 15 minutes from start to finish |
 
 Neither video is in this repository.
 
